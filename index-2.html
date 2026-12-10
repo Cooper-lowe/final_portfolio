@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cooper Lowe's portfolio of statistics and data science projects, including an analysis of trail satisfaction in national parks.">
+  <meta name="theme-color" content="#101719">
+  <title>Cooper Lowe | Statistics &amp; Data Science</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101719;
+      --panel: #172224;
+      --text: #f3f1e9;
+      --muted: #b8c6c4;
+      --accent: #a9e6cc;
+      --border: #37494a;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 6rem; }
+    body { margin: 0; background: var(--background); color: var(--text); line-height: 1.65; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    h1, h2, h3, .brand, nav, .button, .project-link { font-family: var(--mono); }
+
+    .wrap { width: min(64rem, calc(100% - 3rem)); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      z-index: 3;
+      top: .75rem;
+      left: .75rem;
+      padding: .5rem 1rem;
+      background: var(--background);
+      transform: translateY(-200%);
+    }
+    .skip:focus { transform: none; }
+
+    .site-header {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+    .brand { font-weight: 700; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: clamp(.75rem, 3vw, 2rem); font-size: .9rem; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover, summary:hover, .footer-link:hover { color: var(--accent); }
+    .project-menu { position: relative; }
+    summary { cursor: pointer; }
+    .menu-links {
+      position: absolute;
+      top: calc(100% + .6rem);
+      right: 0;
+      width: max-content;
+      padding: .35rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: .5rem;
+      box-shadow: 0 .75rem 2rem #0005;
+    }
+    .menu-links a { display: block; padding: .5rem .75rem; }
+    .menu-links a:hover { background: var(--background); border-radius: .25rem; }
+
+    .hero { padding-block: clamp(4rem, 11vw, 8rem); }
+    .hero p { max-width: 43ch; font-size: clamp(1rem, 2.5vw, 1.25rem); }
+    h1 { margin: 0; font-size: clamp(2.4rem, 7.4vw, 5.6rem); line-height: 1.06; letter-spacing: -.065em; }
+    h2 { margin: 0 0 1.4rem; font-size: clamp(1.55rem, 4vw, 2.25rem); letter-spacing: -.04em; }
+    h3 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.55rem); line-height: 1.35; }
+    p { color: var(--muted); }
+    .button {
+      display: inline-flex;
+      margin-top: .65rem;
+      padding: .65rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: .35rem;
+      background: var(--accent);
+      color: var(--background);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--text); border-color: var(--text); }
+
+    .section { border-top: 1px solid var(--border); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .project-card {
+      display: block;
+      max-width: 46rem;
+      padding: clamp(1.2rem, 4vw, 2.1rem);
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      background: var(--panel);
+      text-decoration: none;
+    }
+    .project-card:hover, .project-card:focus-visible { border-color: var(--accent); }
+    .project-card p { max-width: 62ch; }
+    .project-link { color: var(--accent); font-size: .9rem; font-weight: 700; }
+    .project-card:hover .project-link { text-decoration: underline; }
+    .about p { max-width: 62ch; margin-bottom: 0; }
+
+    footer { border-top: 1px solid var(--border); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; padding-block: 1.4rem; color: var(--muted); font-size: .9rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-style: normal; }
+    .footer-link { color: var(--text); text-underline-offset: .25em; }
+
+    @media (max-width: 34rem) {
+      .wrap { width: calc(100% - 2rem); }
+      nav { align-items: flex-start; flex-direction: column; justify-content: center; gap: .35rem; padding-block: .7rem; }
+      .nav-links { gap: 1.25rem; }
+      .menu-links { right: auto; left: 0; }
+    }
+  </style>
+</head>
+<body id="home">
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">Cooper Lowe</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <details class="project-menu">
+          <summary>Projects</summary>
+          <div class="menu-links">
+            <a href="#projects">All projects</a>
+            <a href="./Unit_6_Project.html">Beyond the Trail</a>
+          </div>
+        </details>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero wrap" aria-labelledby="intro-title">
+      <h1 id="intro-title">Statistics &amp;<br>Data Science</h1>
+      <p>I'm Cooper Lowe, a BYU student using R and Python to explore data and explain what I find.</p>
+      <a class="button" href="#projects">Explore my projects</a>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title">Projects</h2>
+        <a class="project-card" href="./Unit_6_Project.html" aria-labelledby="trail-title trail-action" aria-describedby="trail-description">
+          <h3 id="trail-title">Beyond the Trail</h3>
+          <p id="trail-description">What makes a hike worth taking? I used multiple regression in R to explore how scenic views, waterfalls, and route layout are associated with trail ratings in national parks.</p>
+          <span class="project-link" id="trail-action">Read the trail satisfaction analysis</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">About</h2>
+        <p>I'm a student at Brigham Young University interested in statistics, data science, and an actuarial career. I enjoy building statistical models and using visualizations to make the results easier to understand. I'm from Bountiful, Utah, and currently live in Provo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Cooper Lowe</span>
+      <address class="contact-links">
+        <a class="footer-link" href="https://www.linkedin.com/in/cooper-lowe-8ba4b4455/">LinkedIn</a>
+        <a class="footer-link" href="https://github.com/Cooper-lowe">GitHub</a>
+        <a class="footer-link" href="mailto:cooper.lowe2005@gmail.com">cooper.lowe2005@gmail.com</a>
+      </address>
+    </div>
+  </footer>
+
+  <script>
+    const projectMenu = document.querySelector('.project-menu');
+
+    document.addEventListener('click', (event) => {
+      if (!projectMenu.contains(event.target) || event.target.closest('.menu-links a')) {
+        projectMenu.open = false;
+      }
+    });
+
+    projectMenu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && projectMenu.open) {
+        projectMenu.open = false;
+        projectMenu.querySelector('summary').focus();
+      }
+    });
+  </script>
+</body>
+</html>
